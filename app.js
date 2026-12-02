@@ -47,22 +47,46 @@ for (const s of SAMPLES) {
   gallery.append(btn);
 }
 
-// ---- Upload ----
+// ---- Getting a photo in: browse, drag and drop, or paste ----
+const isImage = (f) => f && f.type.startsWith("image/");
+const firstImage = (files) => [...(files ?? [])].find(isImage);
+const submit = (file) => {
+  if (!file) return false;
+  judge(URL.createObjectURL(file));
+  return true;
+};
+
 $("file").addEventListener("change", (e) => {
-  const file = e.target.files?.[0];
-  if (file) judge(URL.createObjectURL(file));
+  submit(firstImage(e.target.files));
   e.target.value = "";
 });
 
-// ---- Paste (Ctrl/Cmd+V anywhere on the page) ----
+// Drop anywhere on the page; the drop zone lights up while a file is held over it.
+const drop = $("drop");
+let dragDepth = 0;
+document.addEventListener("dragenter", (e) => {
+  if (![...e.dataTransfer.types].includes("Files")) return;
+  dragDepth++;
+  drop.classList.add("over");
+});
+document.addEventListener("dragleave", () => {
+  if (--dragDepth <= 0) { dragDepth = 0; drop.classList.remove("over"); }
+});
+document.addEventListener("dragover", (e) => e.preventDefault());
+document.addEventListener("drop", (e) => {
+  e.preventDefault(); // stop the browser from opening the file itself
+  dragDepth = 0;
+  drop.classList.remove("over");
+  submit(firstImage(e.dataTransfer.files));
+});
+
+// Paste anywhere: a copied image (screenshot, "Copy Image") or a copied file (Finder, Explorer).
 document.addEventListener("paste", (e) => {
-  const item = [...(e.clipboardData?.items ?? [])].find((i) =>
-    i.type.startsWith("image/"),
-  );
-  const file = item?.getAsFile();
-  if (!file) return;
-  e.preventDefault();
-  judge(URL.createObjectURL(file));
+  const cd = e.clipboardData;
+  const file =
+    firstImage(cd?.files) ??
+    [...(cd?.items ?? [])].find((i) => i.kind === "file" && i.type.startsWith("image/"))?.getAsFile();
+  if (submit(file)) e.preventDefault();
 });
 
 $("again").addEventListener("click", () => {

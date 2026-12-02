@@ -39,7 +39,7 @@ h1 {
 
 .tagline { margin: 4px 0 0; color: var(--pb); font-weight: 600; }
 
-main { width: 100%; max-width: 480px; }
+main { width: 100%; max-width: 640px; }
 
 /* ---- model loading ---- */
 .status {
@@ -64,25 +64,44 @@ main { width: 100%; max-width: 480px; }
 .bar.error { width: 100%; background: var(--no); }
 
 /* ---- picking ---- */
-.upload {
+.drop {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: clamp(240px, 40vh, 340px);
+  padding: 32px 20px;
   cursor: pointer;
   text-align: center;
-  padding: 28px 16px;
   border: 3px dashed var(--crust);
-  border-radius: 999px;
+  border-radius: 24px;
   background: #fff8ec;
+  transition: transform 0.12s, background 0.12s, border-color 0.12s;
+}
+.drop:hover { background: #fff; }
+.drop.over {
+  background: #fff;
+  border-color: var(--jelly);
+  border-style: solid;
+  transform: scale(1.02);
+}
+.drop input { position: absolute; opacity: 0; pointer-events: none; }
+.drop-icon { font-size: 56px; line-height: 1; transition: transform 0.12s; }
+.drop.over .drop-icon { transform: translateY(-6px) rotate(-8deg); }
+.drop-title {
   font-family: var(--heavy);
   font-weight: 900;
-  font-size: 22px;
+  font-size: 26px;
   color: var(--jelly);
-  transition: transform 0.1s, background 0.1s;
 }
-.upload:hover { background: #fff; transform: scale(1.02); }
-.upload input { position: absolute; opacity: 0; pointer-events: none; }
-
-.paste-hint { text-align: center; color: var(--pb); font-size: 13px; margin: 10px 0 0; }
+.drop-sub { font-size: 14px; color: var(--pb); max-width: 300px; }
+.touch-only { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .pointer-only { display: none; }
+  .touch-only { display: inline; }
+}
 
 .or { text-align: center; color: var(--pb); margin: 20px 0 10px; font-weight: 600; }
 

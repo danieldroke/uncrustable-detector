@@ -23,11 +23,13 @@
     </div>
 
     <section id="pick">
-      <label class="upload">
+      <label id="drop" class="drop">
         <input id="file" type="file" accept="image/*">
-        <span>📸 Submit a sandwich</span>
+        <span class="drop-icon" aria-hidden="true">🥪</span>
+        <span class="drop-title">Submit a sandwich</span>
+        <span class="drop-sub pointer-only">Drag a photo here, click to browse, or paste with ⌘V / Ctrl+V</span>
+        <span class="drop-sub touch-only">Tap to take or choose a photo</span>
       </label>
-      <p class="paste-hint">You can also paste an image (Ctrl+V or ⌘V).</p>
       <p class="or">or try a known specimen</p>
       <div id="gallery" class="gallery"></div>
     </section>
