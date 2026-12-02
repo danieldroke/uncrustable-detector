@@ -17,6 +17,7 @@ jobs:
       - run: pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install --quiet "transformers<5" onnxruntime huggingface_hub pillow numpy
       - run: python tools/experiment.py
+      - run: cp /tmp/real.jpg results/real-uncrustable.jpg
       - name: Commit results
         if: always()
         run: |
