@@ -1,0 +1,28 @@
+name: model-experiment
+on:
+  push:
+    branches: [model-experiment]
+    paths: [tools/**, .github/workflows/experiment.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install --quiet "transformers<5" onnxruntime huggingface_hub pillow numpy
+      - run: python tools/experiment.py
+      - name: Commit results
+        if: always()
+        run: |
+          mkdir -p results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "Experiment results" || echo "nothing to commit"
+          git push
