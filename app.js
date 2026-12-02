@@ -54,6 +54,17 @@ $("file").addEventListener("change", (e) => {
   e.target.value = "";
 });
 
+// ---- Paste (Ctrl/Cmd+V anywhere on the page) ----
+document.addEventListener("paste", (e) => {
+  const item = [...(e.clipboardData?.items ?? [])].find((i) =>
+    i.type.startsWith("image/"),
+  );
+  const file = item?.getAsFile();
+  if (!file) return;
+  e.preventDefault();
+  judge(URL.createObjectURL(file));
+});
+
 $("again").addEventListener("click", () => {
   $("result").hidden = true;
   $("pick").hidden = false;

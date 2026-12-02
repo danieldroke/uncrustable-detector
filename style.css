@@ -82,6 +82,8 @@ main { width: 100%; max-width: 480px; }
 .upload:hover { background: #fff; transform: scale(1.02); }
 .upload input { position: absolute; opacity: 0; pointer-events: none; }
 
+.paste-hint { text-align: center; color: var(--pb); font-size: 13px; margin: 10px 0 0; }
+
 .or { text-align: center; color: var(--pb); margin: 20px 0 10px; font-weight: 600; }
 
 .gallery { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
