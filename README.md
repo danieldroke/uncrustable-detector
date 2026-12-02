@@ -2,7 +2,7 @@
 
 **Uncrustable / Not Uncrustable.**
 
-In a world of Uncrustable scarcity, we can no longer afford to take sandwiches at face value. Supply is constrained. Demand is not. Into that gap have stepped counterfeiters, opportunists, and people who own a sandwich sealer. Uncrustable Detector is a computer vision system that determines whether the sandwich in front of you is an Uncrustable, or Not Uncrustable.
+In a world of Uncrustable scarcity, we can no longer afford to take sandwiches at crust value. Supply is constrained. Demand is not. Into that gap have stepped counterfeiters, opportunists, and people who own a sandwich sealer. Uncrustable Detector is a computer vision system that determines whether the sandwich in front of you is an Uncrustable, or Not Uncrustable.
 
 ## Why this matters
 
