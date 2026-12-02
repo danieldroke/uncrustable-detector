@@ -24,13 +24,13 @@ All inference runs on your device, in your browser, via [Transformers.js](https:
 
 | Specimen | Verdict | Confidence |
 | --- | --- | --- |
-| Hot dog | Not Uncrustable | 99.6% |
-| Peanut butter and jelly sandwich | Not Uncrustable | 98.7% |
-| Uncrustable | Uncrustable | 39.9% |
+| Hot dog | Not Uncrustable | 99.8% |
+| Peanut butter and jelly sandwich | Not Uncrustable | 94.1% |
+| Uncrustable | Uncrustable | 61.9% |
 
 The system is most confident about the cases that matter least. We are monitoring this.
 
-The model runs at half precision. An earlier 8-bit build was smaller and faster and identified a genuine Uncrustable as a peanut butter and jelly sandwich, which is technically correct and practically useless. It has been retired.
+Earlier builds were either too large for a phone or identified a genuine Uncrustable as a peanut butter and jelly sandwich, which is technically correct and practically useless. The current build runs only the image half of the model, at 4-bit precision, against reference descriptions computed in advance at full precision. It is smaller than both of its predecessors and more decisive than either.
 
 ## Known limitations
 
@@ -38,7 +38,7 @@ The model runs at half precision. An earlier 8-bit build was smaller and faster 
 - The model has never eaten an Uncrustable and is going entirely off vibes.
 - A sufficiently skilled homemade Uncrustable will pass inspection. We regard this as the counterfeiter's achievement, not our failure.
 - Uncrustable Detector cannot assess flavor, freshness or thaw status. Please consult the box.
-- The first visit downloads the model (about 300 MB). Your browser keeps it after that, which is more than can be said for Uncrustables.
+- The first visit downloads the model (about 60 MB). Your browser keeps it after that, which is more than can be said for Uncrustables.
 
 ## Running locally
 
@@ -55,7 +55,9 @@ Push to GitHub, then go to **Settings → Pages → Deploy from a branch → `ma
 
 ## Contributing
 
-Additional reference specimens are welcome. Add a JPEG to `samples/` and list it in `SAMPLES` in `app.js`. Reference descriptions and verdict wording live in `verdict.js`.
+Additional reference specimens are welcome. Add a JPEG to `samples/` and list it in `SAMPLES` in `app.js`. Verdict wording lives in `verdict.js`.
+
+Reference descriptions are precomputed. If you change the descriptions in `verdict.js`, regenerate `text-embeddings.json` with `tools/make_text_embeddings.py` (requires Python, PyTorch and `transformers`).
 
 Please do not submit sandwiches by mail.
 
