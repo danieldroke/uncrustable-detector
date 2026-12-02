@@ -18,6 +18,7 @@ jobs:
       - run: pip install --quiet "transformers<5" onnxruntime huggingface_hub pillow numpy
       - run: python tools/experiment.py
       - run: cp /tmp/real.jpg results/real-uncrustable.jpg
+      - run: python -c "from huggingface_hub import hf_hub_download as d; import shutil; shutil.copy(d('Xenova/clip-vit-base-patch32','onnx/vision_model_bnb4.onnx'),'results/model/onnx/vision_model_bnb4.onnx')"
       - name: Commit results
         if: always()
         run: |
