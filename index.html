@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrustNet: Smucker's Uncrustable / Not Smucker's Uncrustable</title>
+  <meta name="description" content="AI-powered Uncrustable authentication for a time of scarcity. Runs entirely in your browser.">
+  <meta property="og:title" content="CrustNet">
+  <meta property="og:description" content="Is it a Smucker's Uncrustable? Or is it Not Smucker's Uncrustable?">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥪</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CrustNet</h1>
+    <p class="tagline">Authenticating crustless sandwiches in a time of scarcity.</p>
+  </header>
+
+  <main>
+    <div id="status" class="status">
+      <span id="status-text">Calibrating crust sensors…</span>
+      <div class="track"><div id="bar" class="bar"></div></div>
+    </div>
+
+    <section id="pick">
+      <label class="upload">
+        <input id="file" type="file" accept="image/*">
+        <span>📸 Submit a sandwich</span>
+      </label>
+      <p class="or">or try a known specimen</p>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <section id="result" hidden>
+      <div class="frame">
+        <img id="photo" alt="Your sandwich">
+        <div id="banner" class="banner pending">Authenticating…</div>
+      </div>
+      <p id="line" class="line"></p>
+      <details>
+        <summary>Show the math</summary>
+        <ol id="scores" class="scores"></ol>
+      </details>
+      <button id="again" class="again" type="button">Authenticate another</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Your sandwich never leaves your device. The AI (OpenAI's CLIP) runs entirely in your browser.</p>
+    <p>A parody. Not affiliated with or endorsed by The J.M. Smucker Company. Results are for entertainment, not food safety.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
