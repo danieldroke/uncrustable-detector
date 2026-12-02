@@ -1,5 +1,6 @@
-// CrustNet verdict logic. Pure functions, no DOM, no model: easy to test.
+// Uncrustable Detector verdict logic. Pure functions, no DOM, no model: easy to test.
 
+// The model prompt keeps the brand name: that's the wording tested in Colab.
 export const UNCRUSTABLE = "a photo of a Smucker's Uncrustable";
 
 // Every label CLIP chooses between, with the roast shown when it wins.
@@ -51,7 +52,7 @@ export function verdictFor(results, rand = Math.random) {
 
   return {
     isUncrustable,
-    title: isUncrustable ? "Smucker's Uncrustable" : "Not Smucker's Uncrustable",
+    title: isUncrustable ? "Uncrustable" : "Not Uncrustable",
     line,
     uncrustableScore,
     topLabel: top.label,
@@ -60,4 +61,4 @@ export function verdictFor(results, rand = Math.random) {
 
 // "a photo of a hot dog" -> "hot dog", for the score breakdown.
 export const shortLabel = (label) =>
-  label.replace(/^a photo of (an? )?/, "");
+  label === UNCRUSTABLE ? "Uncrustable" : label.replace(/^a photo of (an? )?/, "");

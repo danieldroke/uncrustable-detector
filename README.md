@@ -1,15 +1,15 @@
-# CrustNet 🥪
+# Uncrustable Detector 🥪
 
-**Smucker's Uncrustable / Not Smucker's Uncrustable.**
+**Uncrustable / Not Uncrustable.**
 
-Uncrustables are in short supply. Counterfeits are everywhere. CrustNet is an AI that tells you whether the sandwich in front of you is the real thing, in the proud tradition of *Silicon Valley*'s Not Hotdog.
+Uncrustables are in short supply. Counterfeits are everywhere. Uncrustable Detector is an AI that tells you whether the sandwich in front of you is the real thing, in the proud tradition of *Silicon Valley*'s Not Hotdog.
 
 Upload a photo (or try one of the sample specimens) and get a verdict.
 
 ## How it works
 
 - [CLIP](https://github.com/openai/CLIP) (OpenAI's image–text model) scores your photo against a list of descriptions: "a Smucker's Uncrustable", "a homemade crimped crustless sandwich", "a regular peanut butter and jelly sandwich", "a hot dog", "ravioli", and a few more.
-- If "Smucker's Uncrustable" wins, it's authentic. Anything else is **Not Smucker's Uncrustable**, with a note on what it thinks you're trying to pass off.
+- If the Uncrustable description wins, it's an **Uncrustable**. Anything else is **Not Uncrustable**, with a note on what it thinks you're trying to pass off.
 - Runs entirely in your browser with [Transformers.js](https://github.com/huggingface/transformers.js). No server, no uploads. Your sandwich never leaves your device.
 - The first visit downloads the model (about 150 MB), after which the browser caches it.
 
