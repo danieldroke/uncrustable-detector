@@ -13,6 +13,8 @@ Upload a photo (or try one of the sample specimens) and get a verdict.
 - Runs entirely in your browser with [Transformers.js](https://github.com/huggingface/transformers.js). No server, no uploads. Your sandwich never leaves your device.
 - The first visit downloads the model (about 150 MB), after which the browser caches it.
 
+**Accuracy not guaranteed. Neither is supply.** Our AI has never eaten an Uncrustable and is going entirely off vibes.
+
 Honest disclaimer: CLIP is excellent at "is this a hot dog" and mediocre at "is this a real Uncrustable or a really good homemade one." So is everyone.
 
 ## Run it locally

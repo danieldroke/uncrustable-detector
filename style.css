@@ -172,3 +172,4 @@ footer {
   color: var(--pb);
 }
 footer p { margin: 4px 0; }
+footer .disclaimer { font-size: 13px; font-weight: 700; color: var(--jelly); margin-bottom: 10px; }
