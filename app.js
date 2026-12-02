@@ -1,7 +1,16 @@
-import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js";
+import {
+  AutoProcessor,
+  CLIPVisionModelWithProjection,
+  RawImage,
+} from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js";
 import { LABELS, verdictFor, shortLabel } from "./verdict.js";
+import { scoreLabels } from "./clip.js";
 
 const MODEL = "Xenova/clip-vit-base-patch32";
+// Photos are shrunk so their short side is at most this many pixels before
+// processing. CLIP only looks at 224x224, and a full 12 MP phone photo costs
+// tens of MB of memory to decode at full size.
+const MAX_SHORT_SIDE = 448;
 
 const SAMPLES = [
   { src: "samples/crimped-sandwich.jpg", name: "Suspicious crimped sandwich" },
@@ -15,20 +24,38 @@ const statusText = $("status-text");
 const bar = $("bar");
 
 // ---- Model: start loading the moment the page opens ----
-// Half precision, not the default 8-bit build: 8-bit scored a real Uncrustable
-// at 4.7% (called it PB&J); fp16 scores it at 39.9%, matching full precision.
-let classifierPromise = pipeline("zero-shot-image-classification", MODEL, {
-  dtype: "fp16",
-  progress_callback: (p) => {
-    if (p.status === "progress_total") {
-      const pct = Math.round(p.progress);
-      bar.style.width = `${pct}%`;
-      statusText.textContent = `Calibrating crust sensors… ${pct}%`;
-    }
-  },
-}).then((c) => {
+// Only CLIP's image half runs in the browser (89 MB, 8-bit). The label text is
+// precomputed at full precision in text-embeddings.json. Loading the whole
+// model (304 MB at fp16) crashed iPhone Safari; the all-8-bit whole model fit
+// but mistook a real Uncrustable for PB&J, because of its 8-bit text half.
+const progress_callback = (p) => {
+  if (p.status === "progress_total") {
+    const pct = Math.round(p.progress);
+    bar.style.width = `${pct}%`;
+    statusText.textContent = `Calibrating crust sensors… ${pct}%`;
+  }
+};
+
+let classifierPromise = Promise.all([
+  fetch("text-embeddings.json").then((r) => {
+    if (!r.ok) throw new Error(`text-embeddings.json: HTTP ${r.status}`);
+    return r.json();
+  }),
+  AutoProcessor.from_pretrained(MODEL),
+  CLIPVisionModelWithProjection.from_pretrained(MODEL, {
+    dtype: "uint8",
+    progress_callback,
+  }),
+]).then(([text, processor, model]) => {
+  const missing = Object.keys(LABELS).filter((l) => !text.labels.includes(l));
+  if (missing.length) console.warn("Labels without embeddings:", missing);
   status.hidden = true;
-  return c;
+  return async (src) => {
+    const image = RawImage.fromCanvas(await shrink(src));
+    const { pixel_values } = await processor(image);
+    const { image_embeds } = await model({ pixel_values });
+    return scoreLabels(image_embeds.data, text);
+  };
 });
 
 classifierPromise.catch((err) => {
@@ -37,6 +64,20 @@ classifierPromise.catch((err) => {
     "Crust sensors failed to load. Check your connection and reload.";
   bar.classList.add("error");
 });
+
+// Decode a photo and redraw it small, so a full-size phone photo never sits in memory.
+async function shrink(src) {
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+  const scale = Math.min(1, MAX_SHORT_SIDE / Math.min(img.naturalWidth, img.naturalHeight));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  img.src = "";
+  return canvas;
+}
 
 // ---- Sample gallery ----
 const gallery = $("gallery");
@@ -117,9 +158,7 @@ async function judge(src) {
     const classifier = await classifierPromise;
     status.hidden = false;
     statusText.textContent = "Inspecting crimp…";
-    const results = await classifier(src, Object.keys(LABELS), {
-      hypothesis_template: "{}",
-    });
+    const results = await classifier(src);
     status.hidden = true;
 
     const v = verdictFor(results);

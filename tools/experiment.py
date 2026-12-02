@@ -103,3 +103,20 @@ for f in sorted(x for x in sizes if x.startswith("onnx/vision_model")):
         log(f"failed: {type(e).__name__}: {e}")
 
 open("results/report.txt", "w").write("\n".join(out) + "\n")
+
+# ---- export for an end-to-end browser test of the uint8 vision model ----
+import shutil
+os.makedirs("results/model/onnx", exist_ok=True)
+for f in ["config.json", "preprocessor_config.json", "onnx/vision_model_uint8.onnx"]:
+    shutil.copy(hf_hub_download(ONNX_REPO, f), f"results/model/{f}")
+sess = ort.InferenceSession("results/model/onnx/vision_model_uint8.onnx", providers=["CPUExecutionProvider"])
+names = [o.name for o in sess.get_outputs()]
+oi = names.index("image_embeds") if "image_embeds" in names else 0
+expected = {}
+for name, x in pix.items():
+    emb = sess.run(None, {sess.get_inputs()[0].name: x})[oi][0].astype(np.float32)
+    p = scores(emb)
+    expected[name] = {"embedding": [float(v) for v in emb],
+                      "scores": {LABELS[i]: float(p[i]) for i in range(len(LABELS))}}
+json.dump(expected, open("results/expected_uint8.json", "w"))
+print("exported model + expected scores")
