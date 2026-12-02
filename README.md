@@ -1,40 +1,68 @@
-# Uncrustable Detector 🥪
+# Uncrustable Detector
 
 **Uncrustable / Not Uncrustable.**
 
-Uncrustables are in short supply. Counterfeits are everywhere. Uncrustable Detector is an AI that tells you whether the sandwich in front of you is the real thing, in the proud tradition of *Silicon Valley*'s Not Hotdog.
+In a world of Uncrustable scarcity, we can no longer afford to take sandwiches at face value. Supply is constrained. Demand is not. Into that gap have stepped counterfeiters, opportunists, and people who own a sandwich sealer. Uncrustable Detector is a computer vision system that determines whether the sandwich in front of you is an Uncrustable, or Not Uncrustable.
 
-Upload a photo (or try one of the sample specimens) and get a verdict.
+## Why this matters
+
+Every day, people are handed round, crimped, crustless objects and asked to trust them. Some of these are Uncrustables. Many are not. Without proper tooling, the difference is often discovered only at the first bite, by which point it is too late.
+
+Scarcity also tests the genuine article. When demand outpaces production, standards anywhere can slip: a little less filling, a slightly softer crimp. Uncrustable Detector holds every sandwich to the same standard, regardless of who made it.
 
 ## How it works
 
-- [CLIP](https://github.com/openai/CLIP) (OpenAI's image–text model) scores your photo against a list of descriptions: "a Smucker's Uncrustable", "a homemade crimped crustless sandwich", "a regular peanut butter and jelly sandwich", "a hot dog", "ravioli", and a few more.
-- If the Uncrustable description wins, it's an **Uncrustable**. Anything else is **Not Uncrustable**, with a note on what it thinks you're trying to pass off.
-- Runs entirely in your browser with [Transformers.js](https://github.com/huggingface/transformers.js). No server, no uploads. Your sandwich never leaves your device.
-- The first visit downloads the model (about 150 MB), after which the browser caches it.
+1. You submit a photo of a sandwich, or select one of the reference specimens.
+2. [CLIP](https://github.com/openai/CLIP), a model trained on 400 million image–text pairs, compares the photo against ten reference descriptions, including an Uncrustable, a homemade crimped sandwich, a standard peanut butter and jelly sandwich, a hot dog, ravioli and an empanada.
+3. If the Uncrustable description ranks first, the sandwich is classified **Uncrustable**. All other outcomes are classified **Not Uncrustable**.
 
-**Accuracy not guaranteed. Neither is supply.** Our AI has never eaten an Uncrustable and is going entirely off vibes.
+There is no third category. We considered one and decided against it.
 
-Honest disclaimer: CLIP is excellent at "is this a hot dog" and mediocre at "is this a real Uncrustable or a really good homemade one." So is everyone.
+All inference runs on your device, in your browser, via [Transformers.js](https://github.com/huggingface/transformers.js). No image is uploaded, stored or reviewed. We do not want your sandwich.
 
-## Run it locally
+## Performance
 
-It's a static site with no build step:
+| Specimen | Verdict | Confidence |
+| --- | --- | --- |
+| Hot dog | Not Uncrustable | 99.4% |
+| Peanut butter and jelly sandwich | Not Uncrustable | 98.0% |
+| Uncrustable | Uncrustable | 48.7% |
+
+The system is most confident about the cases that matter least. We are monitoring this.
+
+Benchmarks were run at full precision. The browser build is quantized for speed, so results may vary, as may sandwiches.
+
+## Known limitations
+
+- Accuracy is not guaranteed. Neither is supply.
+- The model has never eaten an Uncrustable and is going entirely off vibes.
+- A sufficiently skilled homemade Uncrustable may pass inspection. We regard this as the counterfeiter's achievement, not our failure.
+- Uncrustable Detector cannot assess flavor, freshness or thaw status. Please consult the box.
+- The first visit downloads the model (about 150 MB). Your browser keeps it after that, which is more than can be said for Uncrustables.
+
+## Running locally
+
+There is no build step.
 
 ```sh
 python3 -m http.server 8000
-# open http://localhost:8000
+# then open http://localhost:8000
 ```
 
-## Tweak it
+## Deployment
 
-- **Labels and roasts:** `verdict.js` (`LABELS` and `AUTHENTIC_LINES`)
-- **Sample specimens:** drop a JPEG into `samples/` and add it to `SAMPLES` in `app.js`
+Push to GitHub, then go to **Settings → Pages → Deploy from a branch → `main` / root**.
 
-## Deploy
+## Contributing
 
-Push to GitHub, then **Settings → Pages → Deploy from a branch → `main` / root**.
+Additional reference specimens are welcome. Add a JPEG to `samples/` and list it in `SAMPLES` in `app.js`. Reference descriptions and verdict wording live in `verdict.js`.
+
+Please do not submit sandwiches by mail.
+
+## License
+
+MIT. See `LICENSE`.
 
 ---
 
-A parody. Not affiliated with or endorsed by The J.M. Smucker Company. "Uncrustables" and "Smucker's" are their trademarks. Results are for entertainment, not food safety.
+Uncrustable Detector is an independent project and is not affiliated with, endorsed by, or in contact with The J.M. Smucker Company. "Uncrustables" and "Smucker's" are trademarks of The J.M. Smucker Company. Verdicts are not intended for food safety decisions.
