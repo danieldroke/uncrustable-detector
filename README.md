@@ -24,21 +24,21 @@ All inference runs on your device, in your browser, via [Transformers.js](https:
 
 | Specimen | Verdict | Confidence |
 | --- | --- | --- |
-| Hot dog | Not Uncrustable | 99.4% |
-| Peanut butter and jelly sandwich | Not Uncrustable | 98.0% |
-| Uncrustable | Uncrustable | 48.7% |
+| Hot dog | Not Uncrustable | 99.6% |
+| Peanut butter and jelly sandwich | Not Uncrustable | 98.7% |
+| Uncrustable | Uncrustable | 39.9% |
 
 The system is most confident about the cases that matter least. We are monitoring this.
 
-Benchmarks were run at full precision. The browser build is quantized for speed, so results may vary, as may sandwiches.
+The model runs at half precision. An earlier 8-bit build was smaller and faster and identified a genuine Uncrustable as a peanut butter and jelly sandwich, which is technically correct and practically useless. It has been retired.
 
 ## Known limitations
 
 - Accuracy is not guaranteed. Neither is supply.
 - The model has never eaten an Uncrustable and is going entirely off vibes.
-- A sufficiently skilled homemade Uncrustable may pass inspection. We regard this as the counterfeiter's achievement, not our failure.
+- A sufficiently skilled homemade Uncrustable will pass inspection. We regard this as the counterfeiter's achievement, not our failure.
 - Uncrustable Detector cannot assess flavor, freshness or thaw status. Please consult the box.
-- The first visit downloads the model (about 150 MB). Your browser keeps it after that, which is more than can be said for Uncrustables.
+- The first visit downloads the model (about 300 MB). Your browser keeps it after that, which is more than can be said for Uncrustables.
 
 ## Running locally
 

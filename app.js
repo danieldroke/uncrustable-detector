@@ -15,7 +15,10 @@ const statusText = $("status-text");
 const bar = $("bar");
 
 // ---- Model: start loading the moment the page opens ----
+// Half precision, not the default 8-bit build: 8-bit scored a real Uncrustable
+// at 4.7% (called it PB&J); fp16 scores it at 39.9%, matching full precision.
 let classifierPromise = pipeline("zero-shot-image-classification", MODEL, {
+  dtype: "fp16",
   progress_callback: (p) => {
     if (p.status === "progress_total") {
       const pct = Math.round(p.progress);
